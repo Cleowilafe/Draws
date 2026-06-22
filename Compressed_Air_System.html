@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rede de Ar Comprimido</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI, Arial, sans-serif;
+    background:#f4f6f8;
+    color:#222;
+}
+
+.canvas{
+    position:relative;
+    width:1600px;
+    height:900px;
+    margin:30px auto;
+    background:white;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    overflow:hidden;
+}
+
+
+/* =====================================
+   TÍTULO
+===================================== */
+
+.title{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:28px;
+    font-weight:700;
+    color:#1f2937;
+}
+
+
+/* =====================================
+   COMPRESSOR
+===================================== */
+
+.compressor{
+    position:absolute;
+    left:60px;
+    top:110px;
+
+    width:170px;
+    height:120px;
+
+    border:3px solid #444;
+    border-radius:12px;
+
+    background:#fafafa;
+}
+
+.comp-title{
+    position:absolute;
+    top:-35px;
+    width:100%;
+    text-align:center;
+    font-weight:700;
+}
+
+.circle{
+    position:absolute;
+    left:62px;
+    top:25px;
+    width:40px;
+    height:40px;
+    border:3px solid #444;
+    border-radius:50%;
+}
+
+.triangle{
+    position:absolute;
+    left:65px;
+    top:72px;
+    width:0;
+    height:0;
+    border-left:18px solid transparent;
+    border-right:18px solid transparent;
+    border-top:25px solid #444;
+}
+
+
+/* =====================================
+   TUBULAÇÃO PRINCIPAL
+===================================== */
+
+.mainpipe{
+    position:absolute;
+    left:230px;
+    top:156px;
+    width:455px;
+    height:10px;
+    background:#444;
+    border-radius:20px;
+}
+
+.flow{
+    position:absolute;
+    left:380px;
+    top:275px;
+    font-weight:600;
+    color:#2563eb;
+    font-size:18px;
+}
+
+
+/* =====================================
+   COTAS
+===================================== */
+
+.dim{
+    position:absolute;
+    font-size:18px;
+    font-weight:600;
+    color:#374151;
+}
+
+.dim20{
+    left:400px;
+    top:200px;
+}
+
+.dim30{
+    left:530px;
+    top:200px;
+}
+
+.dimline{
+    position:absolute;
+    border-top:2px dashed #555;
+}
+
+.d1{
+    left:230px;
+    top:235px;
+    width:180px;
+}
+
+.d2{
+    left:410px;
+    top:235px;
+    width:240px;
+}
+
+
+/* =====================================
+   ÁREA DE PRODUÇÃO
+===================================== */
+
+.factory{
+
+    position:absolute;
+
+    left:650px;
+    top:120px;
+    width:620px;
+    height:650px;
+    background:#fafafa;
+    border:2px solid #444;
+    border-radius:14px;
+}
+
+.factory-title{
+
+    position:absolute;
+    bottom:-45px;
+    width:100%;
+    text-align:center;
+    font-weight:700;
+    font-size:20px;
+}
+
+
+/* =====================================
+
+   TUBULAÇÃO INTERNA
+===================================== */
+
+.header-pipe{
+    position:absolute;
+    top:35px;
+    left:-30px;
+    width:435px;
+    height:10px;
+    background:#444;
+    border-radius:20px;
+}
+
+.vertical-pipe{
+    position:absolute;
+    top:40px;
+    width:6px;
+    height:493px;
+    background:#444;
+}
+
+.p1{ left:45px; }
+.p2{ left:220px; }
+.p3{ left:399px; }
+
+}
+
+
+/* =====================================
+   VÁLVULAS
+===================================== */
+
+.valve{
+    position:absolute;
+    width:20px;
+    height:20px;
+}
+
+.valve::before,
+.valve::after{
+    content:"";
+    position:absolute;
+    width:24px;
+    height:3px;
+    background:#dc2626;
+    top:9px;
+}
+
+.valve::before{
+    transform:rotate(45deg);
+}
+
+.valve::after{
+    transform:rotate(-45deg);
+}
+
+.v1{
+    left:111px;
+    top:55px;
+}
+
+.v2{
+    left:291px;
+    top:55px;
+}
+
+.v3{
+    left:471px;
+    top:55px;
+}
+
+
+/* =====================================
+   SEÇÕES
+===================================== */
+
+.separator{
+    position:absolute;
+    top:315px;
+    width:100%;
+    border-top:2px dashed #999;
+}
+
+
+
+/* =====================================
+   GRID DAS MÁQUINAS
+===================================== */
+
+.machine-grid{
+
+    position:absolute;
+    left:60px;
+    width:500px;
+    display:grid;
+    grid-template-columns:
+        repeat(3,1fr);
+    gap:30px;
+}
+
+.grid-5bar{
+    top:110px;
+}
+
+.grid-6bar{
+    top:380px;
+}
+
+.machine{
+
+    height:80px;
+    border-radius:10px;
+    border:2px solid #555;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.12);
+}
+
+.machine-5{
+    background:#dbeafe;
+}
+
+.machine-6{
+    background:#bbf7d0;
+}
+
+.machine{
+    position:relative;
+}
+
+.machine::before{
+    content:"";
+    position:absolute;
+
+    left:-12px;
+    top:50%;
+
+    width:12px;
+    height:6px;
+
+    transform:translateY(-50%);
+
+    background:#444;
+}
+.horizontal-dim{
+    position:absolute;
+
+    left:650px;
+    top:70px;
+
+    width:620px;
+    height:40px;
+}
+
+/* linha principal */
+.horizontal-dim .dim-line{
+    position:absolute;
+    top:20px;
+    left:0;
+
+    width:100%;
+    height:2px;
+
+    background:#444;
+}
+
+/* linhas auxiliares */
+.horizontal-dim::before,
+.horizontal-dim::after{
+    content:"";
+    position:absolute;
+
+    width:2px;
+    height:40px;
+
+    background:#444;
+    top:0;
+}
+
+.horizontal-dim::before{ left:0; }
+.horizontal-dim::after{ right:0; }
+
+/* setas (MESMO padrão da vertical, só giradas no sentido correto) */
+.horizontal-dim .arrow-left{
+    position:absolute;
+    left:0;
+    top:12px;
+
+    width:0;
+    height:0;
+
+    border-top:10px solid transparent;
+    border-bottom:10px solid transparent;
+    border-right:12px solid #444;
+}
+
+.horizontal-dim .arrow-right{
+    position:absolute;
+    right:0;
+    top:12px;
+
+    width:0;
+    height:0;
+
+    border-top:10px solid transparent;
+    border-bottom:10px solid transparent;
+    border-left:12px solid #444;
+}
+
+/* texto */
+.horizontal-dim span{
+    position:absolute;
+
+    left:50%;
+    top:-28px;
+
+    transform:translateX(-50%);
+
+    background:#fff;
+    padding:4px 8px;
+
+    font-weight:700;
+}
+/* =====================================
+   COTA VERTICAL TÉCNICA
+===================================== */
+
+.vertical-dim{
+    position:absolute;
+
+    left:1310px;
+    top:120px;
+
+    width:40px;
+    height:650px;
+}
+
+/* linha de cota */
+.vertical-dim .dim-line{
+    position:absolute;
+    left:20px;
+    top:0;
+
+    width:2px;
+    height:650px;
+
+    background:#444;
+}
+
+/* linhas auxiliares */
+.vertical-dim::before,
+.vertical-dim::after{
+    content:"";
+    position:absolute;
+
+    left:0;
+    width:40px;
+    height:2px;
+
+    background:#444;
+}
+
+.vertical-dim::before{
+    top:0;
+}
+
+.vertical-dim::after{
+    bottom:0;
+}
+
+/* seta superior */
+.vertical-dim .arrow-top{
+    position:absolute;
+    left:11px;
+    top:0;
+
+    width:0;
+    height:0;
+
+    border-left:10px solid transparent;
+    border-right:10px solid transparent;
+    border-bottom:12px solid #444;
+}
+
+/* seta inferior */
+.vertical-dim .arrow-bottom{
+    position:absolute;
+    left:11px;
+    bottom:0;
+
+    width:0;
+    height:0;
+
+    border-left:10px solid transparent;
+    border-right:10px solid transparent;
+    border-top:12px solid #444;
+}
+
+/* texto */
+.vertical-dim span{
+    position:absolute;
+    left:35px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#fff;
+    padding:8px 4px;
+    font-weight:700;
+}
+/* =====================================
+   LEGENDA
+===================================== */
+
+.legend{
+    position:absolute;
+    left:190px;
+    bottom:200px;
+    width:250px;
+    background:rgba(255,255,255,.95);
+    padding:15px 18px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.08);
+    z-index:10;
+}
+
+.legend h3{
+    margin-bottom:12px;
+    font-size:16px;
+    color:#374151;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+    color:#4b5563;
+    font-size:14px;
+}
+
+.legend-item:last-child{
+    margin-bottom:0;
+}
+.box{
+    border:2px solid #555;
+}
+
+.box5{
+    width:40px;
+    height:25px;
+    background:#dbeafe;
+}
+
+.box6{
+    width:40px;
+    height:25px;
+    background:#bbf7d0;
+}
+
+.pipe-demo{
+    width:40px;
+    height:8px;
+    background:#444;
+    border-radius:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="canvas">
+
+
+
+    <!-- COMPRESSOR -->
+
+    <div class="compressor">
+
+        <div class="comp-title">
+            Compressor
+        </div>
+
+        <div class="circle"></div>
+        <div class="triangle"></div>
+
+    </div>
+
+    <!-- TUBO PRINCIPAL -->
+
+    <div class="mainpipe"></div>
+
+    <div class="flow">
+        ➜ Fluxo do Ar
+    </div>
+
+    <!-- COTAS -->
+
+    <div class="dim dim20">20 m</div>
+
+
+
+    <div class="dimline d1"></div>
+    <div class="dimline d2"></div>
+
+    <!-- ÁREA PRODUÇÃO -->
+
+    <div class="factory">
+
+        <div class="header-pipe"></div>
+        <div class="vertical-pipe p1"></div>
+        <div class="vertical-pipe p2"></div>
+        <div class="vertical-pipe p3"></div>
+        <div class="valve v1"></div>
+        <div class="valve v2"></div>
+        <div class="valve v3"></div>
+
+        <!-- 5 BAR -->
+        <div class="machine-grid grid-5bar">
+
+            <div class="machine machine-5">M1</div>
+            <div class="machine machine-5">M2</div>
+            <div class="machine machine-5">M3</div>
+
+            <div class="machine machine-5">M4</div>
+            <div class="machine machine-5">M5</div>
+            <div class="machine machine-5">M6</div>
+
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- 6 BAR -->
+
+
+
+
+        <div class="machine-grid grid-6bar">
+
+            <div class="machine machine-6">M7</div>
+            <div class="machine machine-6">M8</div>
+            <div class="machine machine-6">M9</div>
+
+            <div class="machine machine-6">M10</div>
+            <div class="machine machine-6">M11</div>
+            <div class="machine machine-6">M12</div>
+
+        </div>
+
+        <div class="factory-title">
+            Área de Produção
+        </div>
+
+    </div>
+
+    <!-- COTA VERTICAL -->
+
+    <div class="vertical-dim">
+    <div class="dim-line"></div>
+    <div class="arrow-top"></div>
+    <div class="arrow-bottom"></div>
+    <span>40m</span>
+    </div>
+
+
+    <div class="horizontal-dim">
+    <div class="dim-line"></div>
+    <div class="arrow-right"></div>
+    <div class="arrow-left"></div>
+    <span>30m</span>
+    </div>
+
+    <!-- LEGENDA -->
+  <div class="legend">
+      <h3>Legenda</h3>
+
+      <div class="legend-item">
+          <div class="box box5"></div>
+          Máquina 5 bar
+      </div>
+
+      <div class="legend-item">
+          <div class="box box6"></div>
+          Máquina 6 bar
+      </div>
+
+      <div class="legend-item">
+          <div class="pipe-demo"></div>
+          Tubulação
+      </div>
+
+      <div class="legend-item">
+          <div style="width:40px; text-align:center;">✖</div>
+          Válvula
+      </div>
+
+  </div>
+</div>
+</body>
+</html>
